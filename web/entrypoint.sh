@@ -7,7 +7,11 @@
 set -eu
 
 DISPLAY_NUM=":99"
-RESOLUTION="1152x450x24"
+# Sized to exactly match the fixed map below (13 cols x 4 rows x 32px tiles
+# = 416x128, per src/13.clean_graphics.c's win_w/win_h computation) rather
+# than the largest map in valid_map/ — this demo only ever launches one map,
+# so there's no reason to push ~10x more pixels over VNC than are ever shown.
+RESOLUTION="416x128x24"
 VNC_PORT="5900"
 WEB_PORT="${PORT:-7900}"
 MAP="valid_map/subject_map.ber"
@@ -23,7 +27,7 @@ for i in $(seq 1 20); do
 	sleep 0.5
 done
 
-VNC_OPTS="-display $DISPLAY_NUM -rfbport $VNC_PORT -forever -shared -noxdamage -quiet"
+VNC_OPTS="-display $DISPLAY_NUM -rfbport $VNC_PORT -forever -shared -noxdamage -quiet -wait 50"
 if [ -n "${VNC_PASSWORD:-}" ]; then
 	VNC_OPTS="$VNC_OPTS -passwd $VNC_PASSWORD"
 else
