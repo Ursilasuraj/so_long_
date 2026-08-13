@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>so_long — live demo</title>
+  <meta name="description" content="A 2D tile-based game built with the MLX42 graphics library, playable live in your browser — the real, unmodified binary, streamed over VNC, not a simulation." />
+  <meta name="theme-color" content="#1c140f" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <nav class="nav container">
+      <a class="brand" href="https://ursilasuraj.github.io/Portfolio/">
+        <img src="assets/brand-mark.svg" alt="" width="36" height="36" />
+        <span>Ursila</span>
+      </a>
+      <a class="btn btn-secondary" href="https://ursilasuraj.github.io/Portfolio/projects.html">← Back to Projects</a>
+    </nav>
+
+    <div class="container">
+      <p class="eyebrow">42 Heilbronn — Common Core</p>
+      <h1>so_long — live in your browser</h1>
+      <p class="lead">
+        A 2D tile-based game written in C with the <strong>MLX42</strong> graphics library:
+        navigate the map, collect everything, reach the exit. This page runs the real,
+        unmodified <code>so_long</code> binary — rendered with real OpenGL against a virtual
+        display, and streamed to your browser over VNC. Not a recreation.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#game">Play now</a>
+        <a class="btn btn-secondary" href="https://github.com/Ursilasuraj/so_long_" target="_blank" rel="noopener">View source on GitHub →</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="game">
+      <div class="container">
+        <div class="card terminal-card">
+          <div class="terminal-card-head">
+            <h3>so_long</h3>
+            <span class="status-badge">Live</span>
+          </div>
+          <iframe class="game-frame" src="https://ursilasuraj-solong-web.onrender.com/vnc_lite.html?scale=true" title="Live so_long game, streamed over VNC" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+        <p class="note">
+          Click into the game first so it has keyboard focus, then use <strong>WASD</strong> to
+          move. Collect every item, then reach the exit. This is a shared live session — since
+          there's one game world behind this page, if another visitor is playing at the same
+          moment you'll see the same board. First load may take up to a minute if the demo
+          server has been idle (free-tier cold start), and this one is noticeably heavier to run
+          than a terminal — a real OpenGL scene, software-rendered and streamed as video, so
+          expect more latency than a native build.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-light">
+      <div class="container two-col">
+        <div>
+          <h2>How it works</h2>
+          <p class="lead">
+            Map parsing validates the grid, walls, and reachability of every collectible and the
+            exit via DFS before the game even opens a window. Movement, collection, and the win
+            condition are tracked in a small game-state struct; MLX42 (a modern GLFW/OpenGL
+            successor to the classic minilibx) handles the window, textures, and render loop.
+          </p>
+        </div>
+        <div>
+          <h2>Controls</h2>
+          <ul class="tag-list">
+            <li>W / A / S / D — move</li>
+            <li>Esc — quit</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <ul class="footer-links">
+        <li><a href="https://github.com/Ursilasuraj/so_long_" target="_blank" rel="noopener">View repo →</a></li>
+        <li><a href="https://ursilasuraj.github.io/Portfolio/projects.html">Back to Portfolio Projects →</a></li>
+      </ul>
+      <span class="note">42 Heilbronn — Common Core</span>
+    </div>
+  </footer>
+</body>
+</html>

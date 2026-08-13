@@ -1,0 +1,8 @@
+# Build artifacts
+*.o
+so_long
+MLX42/build/
+
+# Editor/system files
+.DS_Store
+.vscode/

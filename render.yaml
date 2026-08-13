@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ursilasuraj-solong-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: .
+    envVars:
+      - key: VNC_PASSWORD
+        sync: false

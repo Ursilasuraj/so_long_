@@ -1,0 +1,7 @@
+.git
+*.md
+index.html
+styles.css
+assets
+render.yaml
+web/README.md
